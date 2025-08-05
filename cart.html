@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+body{
+    font-family: "Lato", sans-serif;
+    padding: 0;
+    margin: 0;
+}
+.cart-container {
+    max-width: 1500px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.cart-container h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px;
+    text-align: center;
+}
+
+.cart-table th {
+    background: #443f3f;
+    color: white;
+}
+
+.product-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-info img {
+    width: 80px; 
+    height: 80px; 
+    border-radius: 4px; 
+    object-fit: cover; 
+}
+
+.cart-summary {
+    flex: 1;
+    border: 1px solid #1b660b;
+    padding: 20px;
+    border-radius: 8px;
+}
+.cart-summary h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.summary-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+.summary-detail strong {
+    font-size: 18px;
+    font-weight: bold;
+}
+.cart-summary .summary-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;  /* Reduced margin */
+    font-size: 15px;
+    line-height: 0.5px;  /* Reduced line height */
+}
+#final-total{
+    font-weight: bold;
+}
+.checkout-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.checkout-btn:hover {
+    background-color: #d32f2f;
+}
+
+ /* Quantity Buttons */
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quantity button {
+    width: 20px;
+    height: 20px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.quantity button:hover {
+    background-color: #d32f2f;
+    transform: scale(1.1);
+}
+
+.quantity span {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 0 10px;
+    text-align: center;
+    min-width: 30px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f9f9f9;
+    color: #333;
+}
+
+.remove-btn button {
+    background: none;
+    color: #f44336;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.remove-btn button:hover {
+    text-decoration: none;
+    color: #d32f2f;
+}
+.discount-section {
+    flex: 1;
+    margin-right: 20px;
+}
+.discount-section h3, .cart-summary h3 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.discount-section input {
+    width: calc(100% - 90px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+.apply-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 15px;
+}
+.bottom-sections {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+/*--------------------navegation bar--------------------*/
+.navbar {
+  background-color:  #333;
+}
+
+.navbar .navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.navbar .logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.navbar .menu {
+  display: flex;
+  gap: 20px;
+  list-style-type: none;
+}
+
+.navbar .menu li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar .menu li a:hover {
+  color: #007bff;
+}
+
+.navbar .icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.navbar .icons a {
+  color: #fff;
+  font-size: 24px;
+  transition: color 0.3s ease;
+}
+
+.navbar .icons a:hover {
+  color: #007bff;
+}
+
+/* Search Input Styling */
+.search-input {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #007bff;
+}
+/*----------------------footer---------------------------------*/
+.selected-footer {
+font-family: Arial, sans-serif;
+
+}
+footer {
+background-color: #333;
+color: #ccc;
+padding: 30px 0;
+}
+
+.footer-container {
+display: flex;
+justify-content: space-around;
+padding: 0 20px;
+border-bottom: 1px solid #444;
+}
+
+.footer-section {
+max-width: 250px;
+}
+
+.future-ready h2 {
+color: #fff;
+}
+
+.future-ready p {
+margin: 10px 0;
+}
+
+.subscribe {
+display: flex;
+}
+
+.subscribe input {
+padding: 10px;
+border: none;
+outline: none;
+border-radius: 5px 0 0 5px;
+}
+
+.subscribe button {
+background-color: #39b54a;
+border: none;
+padding: 10px 15px;
+border-radius: 0 5px 5px 0;
+color: #fff;
+cursor: pointer;
+}
+
+.about ul, .corporate ul {
+list-style: none;
+margin-top: 10px;
+}
+
+.about ul li, .corporate ul li {
+margin: 5px 0;
+}
+
+/* Increase line spacing for regular text */
+footer p, .about ul li, .corporate ul li, .contact p {
+line-height: 1.6;
+}
+
+.contact p {
+margin: 5px 0;
+}
+
+.footer-bottom {
+text-align: center;
+padding: 15px;
+}
+
+.social-icons {
+margin: 10px 0;
+}
+
+.social-icons i {
+margin: 0 10px;
+color: #999;
+cursor: pointer;
+transition: color 0.3s;
+}
+
+/* Icon turns green on hover */
+.social-icons i:hover {
+color: #39b54a;
+}
+
+/* Link styling */
+.footer-bottom a {
+color: #999;
+text-decoration: none;
+margin: 0 5px;
+transition: color 0.3s, text-decoration 0.3s;
+}
+
+/* Underline link on hover */
+.footer-bottom a:hover {
+text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-top">
+            <div class="logo">CRAFT WORLD</div>
+            <ul class="menu">
+                <li><a href="./Index.php">HOME</a></li>
+                <li><a href="./shop.php">SHOP</a></li>
+                <li><a href="./contact_us.php">CONTACT US</a></li>
+            </ul>
+            <div class="icons">
+                <input type="text" class="search-input" placeholder="Search...">
+                <a href="./logIn.php"><i class="fas fa-sign-in-alt"></i></a> <!-- Login icon -->
+                <a href="./profile.php"><i class="fas fa-user-circle"></i></a> <!-- Profile icon -->
+                <a href="./cart.html"><i class="fas fa-shopping-cart"></i></a> <!-- Cart icon -->
+            </div>
+            
+            
+            
+        </div>
+    </nav>
+<div class="cart-container">
+    <h1>Your Cart</h1>
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>PRODUCT</th>
+                <th>PRICE</th>
+                <th>QUANTITY</th>
+                <th>TOTAL</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+            <!-- Cart items will be inserted here -->
+        </tbody>
+    </table>
+    <div class="bottom-sections">
+        <div class="discount-section">
+            <h3>DISCOUNT CODE</h3>
+            <input type="text" placeholder="Enter your coupon code"><br><br>
+            <button class="apply-btn">Apply</button>
+        </div>
+
+        <div class="cart-summary">
+            <h3>CART TOTAL</h3>
+            <div class="summary-detail">
+                <p>Subtotal</p>
+                <p id="Total-price">LKR 0.00</p>
+            </div>
+            <div class="summary-detail">
+                <p>Estimated Shipping</p>
+                <p id="shipping-cost">LKR 500.00</p>
+            </div>
+            <div class="summary-detail">
+                <p><strong>Total</strong></p>
+                <p id="final-total"><strong>LKR 0.00</strong></p>
+            </div>
+            <a href="./profile.php"><button class="checkout-btn">Proceed to Checkout</button></a>
+        </div>
+        
+    </div>
+</div>
+<div class="selected-footer">
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section future-ready">
+                <h2>Be Future-Ready</h2>
+                <p>Get exclusive <strong>digital marketing</strong> updates straight to your inbox.</p>
+                <div class="subscribe">
+                    <input type="email" id="email-sub" placeholder="Email address" required>
+                    <button><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="footer-section corporate">
+                <h3>Craft World</h3>
+                <p>Crafted with love, cherished forever - Thank you for supporting handmade!</p>
+            
+            </div>
+            <div class="footer-section about">
+                <h3>Pages</h3>
+                <ul>
+                    <li>Home</li>
+                    <li>Shop</li>
+                    <li>About Us</li>
+                    <li>Contract Us</li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone-alt"></i> +94-769815923</p>
+                <p><i class="fas fa-envelope"></i> Craft_World@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 160 Pennsylvania Ave NW, Washington, Castle, PA 16101-5161</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2016 Craft World Ltd. All Rights Reserved</p>
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+            <p><a href="./Terms of services.html">Terms of Service</a> | <a href="./privacy_policy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+</div>
+<script>
+    // Function to load and display cart items
+    function loadCart() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartItemsContainer = document.getElementById('cart-items');
+        let subtotal = 0;
+        let shipping = 0;
+    
+        cartItemsContainer.innerHTML = '';
+    
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<tr><td colspan="5" style="text-align: center; font-size: 18px;"><br><br>No products have been added to your cart yet.</td></tr>';
+            document.querySelector('.cart-summary').style.display = 'none';
+            return;
+        }
+    
+        cart.forEach((item, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <div class="product-info">
+                        <img src="${item.image}" alt="${item.name}" />
+                        <p>${item.name}</p>
+                    </div>
+                </td>
+                <td>LKR ${item.price.toFixed(2)}</td>
+                <td class="quantity">
+                    <button onclick="updateQuantity(${index}, -1)">&#8722;</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="updateQuantity(${index}, 1)">&#43;</button>
+                </td>
+                <td>LKR ${(item.price * item.quantity).toFixed(2)}</td>
+                <td class="remove-btn">
+                    <button onclick="removeItem(${index})">Remove</button>
+                </td>
+            `;
+            cartItemsContainer.appendChild(row);
+            subtotal += item.price * item.quantity;
+            shipping=subtotal*0.12;
+        });
+    
+        const finalTotal = subtotal + shipping ;
+    
+        document.getElementById('Total-price').textContent = `LKR ${subtotal.toFixed(2)}`;
+        document.getElementById('shipping-cost').textContent = `LKR ${shipping.toFixed(2)}`;
+        document.getElementById('final-total').textContent = `LKR ${finalTotal.toFixed(2)}`;
+    
+        document.querySelector('.cart-summary').style.display = 'block';
+    }
+    
+    function updateQuantity(index, change) {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart[index].quantity += change;
+        if (cart[index].quantity < 1) cart[index].quantity = 1;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCart();
+    }
+    
+    function removeItem(index) {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCart();
+    }
+    
+    function sendCartToServer() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    // Extract only relevant product data
+    const productsToSend = cart.map(item => ({
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity
+    }));
+
+    fetch('cart_data.php', { // Adjust the URL if necessary for your server
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ products: productsToSend })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Checkout successful!");
+            window.location.href = "profile.php"; // Redirect after checkout
+        } else {
+            alert("Failed to process checkout!");
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+    
+    document.querySelector('.checkout-btn').addEventListener('click', function(event) {
+        event.preventDefault();
+        sendCartToServer();
+    });
+    
+    window.onload = loadCart;
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
